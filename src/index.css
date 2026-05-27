@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+@theme {
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-dark: #111827;
+  --color-primary: #111827;
+  --color-primary-light: #334155;
+  --color-accent-green: #d1fae5;
+  --color-accent-green-text: #065f46;
+  --color-accent-orange: #ffedd5;
+  --color-accent-blue: #dbeafe;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-border: #e2e8f0;
+  
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased selection:bg-accent-green/30;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-surface border border-border shadow-sm rounded-xl;
+  }
+  .dark-card {
+    @apply bg-surface-dark text-white rounded-xl;
+  }
+}
